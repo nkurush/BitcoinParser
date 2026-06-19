@@ -25,18 +25,12 @@
 python main.py blk00000.dat
 ```
 
-Вывод идёт в stdout в формате JSON (компактный, без отступов).
-
-### Красивый вывод с отступами
-
-```bash
-python main.py blk00000.dat --pretty
-```
+Вывод идёт в stdout в формате JSON.
 
 ### Сохранить результат в файл
 
 ```bash
-python main.py blk00000.dat --pretty --out result.json
+python main.py blk00000.dat > result.json
 ```
 
 ---
