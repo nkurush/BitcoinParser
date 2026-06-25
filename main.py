@@ -6,14 +6,12 @@ import struct
 import sys
 BLK_FILE_PATH = r"blk00000.dat"
 
-
 KNOWN_MAGICS = {
     bytes.fromhex("f9beb4d9"): "mainnet",
     bytes.fromhex("0b110907"): "testnet",
     bytes.fromhex("0a03cf40"): "signet",
     bytes.fromhex("fabfb5da"): "regtest",
 }
-
 
 class ParseError(Exception):
     pass
@@ -182,7 +180,6 @@ def parse_block_body(raw_body: bytes, block_index: int) -> list:
 
     return transactions
 
-
 def parse_blk_file(data: bytes) -> dict:
     reader = ByteReader(data, "blk-file")
     all_transactions = []
@@ -228,7 +225,12 @@ def parse_blk_file(data: bytes) -> dict:
     }
 
 def main() -> int:
-    path = BLK_FILE_PATH
+    if len(sys.argv) < 2:
+        print("Использование: python main.py <путь к blk*.dat>", file=sys.stderr)
+        return 1
+
+    path = sys.argv[1]
+    #path = BLK_FILE_PATH
 
     if not os.path.exists(path):
         print(f"Ошибка: файл не найден: {path}", file=sys.stderr)
